@@ -4,6 +4,8 @@ import Button from "@components/Button.astro";
 import room from "@/assets/room-setting.png";
 import brief from "@/assets/brief-en.png";
 import script from "@/assets/script-en.png";
+
+const videoId = "k2EezbAhKZSTnOAOowW";
 ---
 
 <section>
@@ -51,11 +53,26 @@ import script from "@/assets/script-en.png";
         </p>
       </div>
     </Release>
-    <Release title="EXPERIMENT" link="#">
-      <iframe
-      class="rounded-lg bg-gray-600 grid place-content-center w-full aspect-video"
-      src="https://www.dailymotion.com//embed/video/k2EezbAhKZSTnOAOowW">
-  </iframe>
+    <Release title="Experiment">
+      <div>
+        <iframe
+          title="Immersion experiment in Fortnite"
+          class="block w-full aspect-video rounded-lg bg-gray-900"
+          src={`https://geo.dailymotion.com/player/xtv3w.html?video=${videoId}`}
+          loading="lazy"
+          allow="fullscreen; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
+        <a
+          class="mt-4 inline-flex items-center gap-2 rounded-lg bg-purple-700 px-4 py-2 text-sm font-medium text-white hover:bg-purple-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
+          href={`https://www.dailymotion.com/video/${videoId}`}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Watch on Dailymotion (3:17)
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
     </Release>
     <Release title="Questionnaires" version="V2" link="#">
       <Button href="https://forms.gle/LQm9XTQxQ3MafaRq8" variant="secondary" className="ml-4">
