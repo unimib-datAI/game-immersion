@@ -1,12 +1,12 @@
 ---
-import Layout from "@/layouts/Layout.astro";
-import Hero from "@components/Hero.astro";
-import Timeline from "@components/Timeline.astro";
+import Layout from '@/layouts/Layout.astro';
+import Hero from '@components/Hero.astro';
+import Materials from '@components/Materials.astro';
+const title = 'Lessons Learnt From a Pilot Study on Immersion in Video Games';
 ---
-
-<Layout title="Immersion in Video Games">
-  <main class="px-4">
-    <Hero />
-    <Timeline />
+<Layout title={title}>
+  <main id="main">
+    <Hero title={title} />
+    <Materials />
   </main>
 </Layout>

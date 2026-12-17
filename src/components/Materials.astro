@@ -1,0 +1,43 @@
+---
+import Icon from './Icon.astro';
+import Documents from './Documents.astro';
+import room from '@/assets/room-setting.png';
+
+const forms = [
+  ['Your Gaming Experience', 'https://forms.gle/LQm9XTQxQ3MafaRq8'],
+  ['Pre-test Questionnaire', 'https://forms.gle/XHyV3aoK3CKd4Mtv6'],
+  ['Immersive Experience Questionnaire (IEQ)', 'https://forms.gle/oRibRdyPTc97Z5uu8'],
+];
+---
+<div class="wrap materials">
+  <section id="room" aria-labelledby="room-heading">
+    <div class="room-copy">
+      <h2 id="room-heading">Room setup</h2>
+      <p>A partition separates the player and researcher to protect privacy and minimise distractions.</p>
+      <p>The player faces a screen connected to a PlayStation 5, with a soundbar below. Two webcams record the player, one from the front and one from above.</p>
+      <p>On the right, the researcher has a separate monitor with a webcam mounted above it.</p>
+    </div>
+    <a class="room-view" href={room.src} target="_blank" rel="noopener noreferrer">
+      <img src={room.src} alt="3D view of the lab with the player on the left and the researcher on the right, separated by a partition." width={room.width} height={room.height}/>
+      <span><Icon name="expand" /> View full size</span>
+    </a>
+  </section>
+  <section class="resources" id="documents" aria-labelledby="docs-heading">
+    <div>
+      <h2 id="docs-heading">Study documents</h2>
+      <p>Read the instructions for each player or open the original documents.</p>
+    </div>
+    <Documents />
+  </section>
+  <section class="resources" id="questionnaires" aria-labelledby="forms-heading">
+    <div>
+      <h2 id="forms-heading">Questionnaires</h2>
+      <p>Each questionnaire opens in Google Forms in a new tab.</p>
+    </div>
+    <ul class="resource-list">
+      {forms.map(([label, url]) => (
+        <li><a class="row" href={url} target="_blank" rel="noopener noreferrer">{label}<Icon name="external"/></a></li>
+      ))}
+    </ul>
+  </section>
+</div>

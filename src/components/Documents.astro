@@ -1,0 +1,51 @@
+---
+import Document from './Document.astro';
+import brief from '@/assets/brief-en.png';
+import script from '@/assets/script-en.png';
+---
+<div class="resource-list">
+  <Document name="Participant brief" source={brief.src}>
+    <h3>Experiment details</h3>
+    <p>The experiment involves playing a videogame, namely Fortnite.</p>
+    <p>You will start by playing a team match alongside another player, who, in case you are unfamiliar with the game, will assist you in understanding the dynamics and controls through an in-game tutorial.</p>
+    <p>Following this initial match, the experiment phase will commence. This entails participating in two short matches where you will face off against the player who was with you in the initial game.</p>
+    <p>In both matches, we ask you to land in the sandy area of the map, marked by a black X as the designated landing zone.</p>
+    <p>From here on you can freely explore the area whilst moving towards the autumnal woods.</p>
+    <p>In your exploration you will find a dip in the mountain; we ask you to go through it and then head towards the city, which you will find by looking to the left.</p>
+    <p>As the game progresses, the safe zone will gradually shrink, closing in on the city, and at any moment, the opposing player may attack you.</p>
+    <p>If you spot them, you are free to engage in combat.</p>
+    <p>The mechanism remains the same for both matches; only the type of interface you will be using changes.</p>
+    <p><em>Thank you!</em></p>
+  </Document>
+  <Document name="Opponent script" source={script.src}>
+    <h3>Opponent Script</h3>
+    <h4>Script for Tutorial - team match with online building features</h4>
+    <p>Explain:</p>
+    <ol>
+      <li>The goal of the game (to survive enemies and the storm using available items and weapons)</li>
+      <li>Show the player where to land using a ray of light</li>
+      <li>Landing with X</li>
+      <li>Basic moves with left analog</li>
+      <li>Jump with X</li>
+      <li>Interaction with items and collection of weapons with <span role="img" aria-label="Square">□</span></li>
+      <li>Duck with R3</li>
+      <li>Sprint with L3 (optional)</li>
+      <li>Aim with L2 (keep it pressed)</li>
+      <li>Shoot with R2</li>
+      <li>Load the weapon with <span role="img" aria-label="Square">□</span></li>
+      <li>Move between items and weapons in the inventory with L1-R1</li>
+      <li>Access the building menu with <span role="img" aria-label="Circle">○</span> (the various types of building are marked with L1, R1 e R2)</li>
+      <li>Chests serve the purpose of providing items and weapons</li>
+      <li>The shields’ purpose and their use</li>
+    </ol>
+    <h4>Script for Session</h4>
+    <ol>
+      <li>The player lands as per script in the area marked by the black X. Simultaneously, the opponent lands in the villa surrounded by mountains on the opposite side of the map</li>
+      <li>TThe map is structured in a way that the player explores the right side and has a single exit point towards the left</li>
+      <li>As the safe zone narrows, the player will be compelled by the storm itself to move towards the city at the bottom left. Meanwhile, the opponent will attempt to remain concealed</li>
+      <li>Upon reaching the 5-minute mark, with the player already inside the city, the opponent will start targeting them, striking without being noticed</li>
+      <li>Once hit three times, the final battle starts</li>
+    </ol>
+    <p><em>Note: if the players discovers the opponent during the shooting, they will start with the battle</em></p>
+  </Document>
+</div>

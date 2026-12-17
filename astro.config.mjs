@@ -6,7 +6,7 @@ const isProd = import.meta.env.PROD;
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://unimibinside.github.io/game-immersion/",
+  site: "https://unimib-datai.github.io/game-immersion/",
   base: isProd ? "/game-immersion/" : "/",
   integrations: [tailwind()],
 });

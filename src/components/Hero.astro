@@ -1,23 +1,65 @@
 ---
-import bus from "@/assets/bus.webp";
-import Bgblur from "@components/Bgblur.astro";
----
+import bus from '@/assets/bus.webp';
+import Icon from './Icon.astro';
 
-<section class="mb-60 mt-32">
-  <div class="flex flex-col md:flex-row items-center md:items-end justify-center mb-8 mx-auto">
-    <img
-        src={bus.src}
-        alt="Fortnite bus"
-        class="w-full max-w-[420px] sm:ms-28 md:ms-0"
-      />
+interface Props { title: string }
+const videoId = 'k2EezbAhKZSTnOAOowW';
+const watch = 'https://www.dailymotion.com/video/' + videoId;
+const embed = 'https://geo.dailymotion.com/player/xtv3w.html?video=' + videoId;
+---
+<section class="hero" aria-labelledby="paper-title">
+  <div class="wrap introduction">
+    <div class="hero-text">
+      <h1 id="paper-title">{Astro.props.title}</h1>
+      <p>Supplementary materials for the Fortnite study submitted to CHI PLAY 2024 as a Work in Progress.</p>
+      <div class="actions">
+        <a id="watch" href={watch} class="watch" target="_blank" rel="noopener noreferrer">
+          <Icon name="play" /> Watch experiment <span>3:17</span>
+        </a>
+        <a class="jump" href="#room">Study materials <Icon name="down" /></a>
       </div>
-    <div class="m-auto mb-8 max-w-prose">
-      <h1 class="text-4xl font-bold mt-8">Lessons Learnt From a Pilot Study on Immersion in Video Games</h1>
     </div>
-    <div class="m-auto max-w-prose">
-      <p>
-        On this page you can view the supplementary material of the paper "<i>Lessons Learnt From a Pilot Study on Immersion in Video Games</i>" submitted to Chi Play 2024 - Work in Progress.
-      </p>
+    <div class="flight" aria-hidden="true">
+      <svg class="route" viewBox="0 0 800 520" fill="none">
+        <path d="M90 432C16 383 130 282 332 218S720 150 738 94 807 6 926 52" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 9" stroke-linecap="round"/>
+        <circle cx="90" cy="432" r="13" stroke="currentColor" />
+        <circle cx="90" cy="432" r="4" fill="currentColor" />
+      </svg>
+      <img src={bus.src} width={bus.width} height={bus.height} alt="" fetchpriority="high" />
     </div>
-    <div> <Bgblur></Bgblur></div>
+  </div>
 </section>
+<dialog id="experiment" aria-labelledby="video-title">
+  <div class="viewer">
+    <div class="viewer-header">
+      <h2 id="video-title">Experiment video</h2>
+      <form method="dialog">
+        <button aria-label="Close video" autofocus><Icon name="close"/></button>
+      </form>
+    </div>
+    <div class="player">
+      <p>Loading video…</p>
+      <iframe title="Immersion experiment in Fortnite" data-src={embed}
+        allow="autoplay; fullscreen; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <a href={watch} target="_blank" rel="noopener noreferrer">Watch on Dailymotion (3:17) <Icon name="external"/></a>
+  </div>
+</dialog>
+<script>
+  const trigger = document.querySelector<HTMLAnchorElement>('#watch')!;
+  const dialog = document.querySelector<HTMLDialogElement>('#experiment')!;
+  const video = dialog.querySelector('iframe')!;
+  if (typeof dialog.showModal === 'function') {
+    trigger.setAttribute('aria-haspopup', 'dialog');
+    trigger.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button) return;
+      event.preventDefault();
+      dialog.showModal();
+      video.src = video.dataset.src!;
+    });
+    dialog.addEventListener('close', () => video.removeAttribute('src'));
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+  }
+</script>

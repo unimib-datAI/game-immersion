@@ -1,0 +1,16 @@
+---
+import Icon from './Icon.astro';
+interface Props { name: string; source: string }
+const { name, source } = Astro.props;
+---
+<details>
+  <summary class="row">
+    <Icon name="file"/>{name}<Icon name="plus"/>
+  </summary>
+  <div class="transcript">
+    <a href={source} target="_blank" rel="noopener noreferrer">
+      Open original <span class="sr-only">{name}</span> (PNG) <Icon name="external" />
+    </a>
+    <slot />
+  </div>
+</details>
