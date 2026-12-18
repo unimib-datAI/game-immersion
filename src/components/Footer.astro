@@ -24,8 +24,30 @@ import Icon from './Icon.astro';
       </ul>
     </section>
     <div class="footer-meta">
-      <small>© 2024 Inside Lab. All Rights Reserved.</small>
+      <small class="copyright">
+        <span>
+          © {new Date().getFullYear()}
+          <a href="https://datai.disco.unimib.it/" target="_blank" rel="noopener noreferrer">DatAI Lab</a>
+          &amp;
+          <a href="https://mmsp.unimib.it/" target="_blank" rel="noopener noreferrer">MMSP Lab</a>.
+        </span>
+        <span>All Rights Reserved.</span>
+      </small>
       <a href="#top">Back to top <Icon name="up" /></a>
     </div>
   </div>
 </footer>
+
+<style>
+  .copyright {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    column-gap: .3em;
+  }
+  .copyright a {
+    font-size: inherit;
+    text-decoration: underline;
+  }
+</style>
